@@ -60,8 +60,9 @@ export const kpi: Kpi[] = [
   { label: "Alert 24j", value: 19, icon: Bell },
 ];
 
-export const timeline: TimelineData[] = Array.from({ length: 12 }).map((_, i) => ({
-  month: new Date(2024, i, 1).toLocaleString("id-ID", { month: "short" }),
+const currentMonth = new Date().getMonth();
+export const timeline: TimelineData[] = Array.from({ length: currentMonth + 1 }).map((_, i) => ({
+  month: new Date(new Date().getFullYear(), i, 1).toLocaleString("id-ID", { month: "short" }),
   kasus: Math.round(10 + Math.random() * 30),
   alert: Math.round(5 + Math.random() * 20),
 }));
