@@ -68,18 +68,18 @@ export const partyRisk: PartyRiskData[] = parties.map(p => ({ party: p.name, sko
 const realisticSample: {name: string, party: string, region: string}[] = [
   { name: "Puan Maharani", party: "PDI-P", region: "Jawa Tengah V" },
   { name: "Airlangga Hartarto", party: "Golkar", region: "Jawa Barat V" },
-  { name: "Prabowo Subianto", party: "Gerindra", region: "Jawa Tengah I" }, // Hypothetical
-  { name: "Muhaimin Iskandar", party: "PKB", region: "Jawa Timur VIII" },
+  { name: "Sufmi Dasco Ahmad", party: "Gerindra", region: "Banten III" },
+  { name: "Cucun Ahmad Syamsurijal", party: "PKB", region: "Jawa Barat II" },
   { name: "Ahmad Sahroni", party: "NasDem", region: "DKI Jakarta III" },
-  { name: "Ahmad Heryawan", party: "PKS", region: "Jawa Barat II" },
-  { name: "Agus Harimurti Yudhoyono", party: "Demokrat", region: "Jawa Timur I" },
-  { name: "Zulkifli Hasan", party: "PAN", region: "Lampung I" },
-  { name: "Sandiaga Uno", party: "PPP", region: "Jawa Timur II" },
-  { name: "Said Abdullah", party: "PDI-P", region: "Jawa Timur XI"},
-  { name: "Dedi Mulyadi", party: "Gerindra", region: "Jawa Barat VII"},
-  { name: "Ridwan Kamil", party: "Golkar", region: "Jawa Barat I"},
-  { name: "Putri Zulkifli Hasan", party: "PAN", region: "Lampung I"},
-  { name: "Edhie Baskoro Yudhoyono", party: "Demokrat", region: "Jawa Timur VII"}
+  { name: "Hidayat Nur Wahid", party: "PKS", region: "DKI Jakarta II" },
+  { name: "Edhie Baskoro Yudhoyono", party: "Demokrat", region: "Jawa Timur VII" },
+  { name: "Putri Zulkifli Hasan", party: "PAN", region: "Lampung I" },
+  { name: "Mohammad Mardiono", party: "PPP", region: "Banten I" },
+  { name: "Once Mekel", party: "PDI-P", region: "DKI Jakarta II"},
+  { name: "Uya Kuya", party: "PAN", region: "DKI Jakarta II"},
+  { name: "Verrell Bramasta", party: "PAN", region: "Jawa Barat VII"},
+  { name: "Hj. Fadia Arafiq", party: "Golkar", region: "Jawa Tengah X"},
+  { name: "Ahmad Dhani", party: "Gerindra", region: "Jawa Timur I"}
 ];
 
 
