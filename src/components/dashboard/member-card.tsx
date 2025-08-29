@@ -134,7 +134,7 @@ export default function MemberCard({ member }: { member: Member }) {
                             {member.sources.map((s, idx) => (
                             <li key={idx} className="flex items-center gap-2">
                                 <LinkIcon className="w-4 h-4 text-muted-foreground"/>
-                                <a href={s.url} onClick={(e)=>e.preventDefault()} className="underline decoration-dotted hover:text-primary">{s.label}</a>
+                                <a href={s.url} target="_blank" rel="noopener noreferrer" className="underline decoration-dotted hover:text-primary">{s.label}</a>
                             </li>
                             ))}
                         </ul>
