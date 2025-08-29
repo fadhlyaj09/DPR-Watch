@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Download, Globe, ShieldAlert } from "lucide-react";
 import { motion } from "framer-motion";
 
-export default function DashboardHeader() {
+export default function DashboardHeader({ onDataSourcesClick }: { onDataSourcesClick: () => void }) {
   return (
     <header className="sticky top-0 z-40 backdrop-blur bg-background/70 border-b">
       <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
@@ -22,8 +22,8 @@ export default function DashboardHeader() {
           </div>
         </div>
         <div className="hidden md:flex items-center gap-2">
-          <Button variant="outline" className="rounded-xl"><Globe />Sumber Data</Button>
-          <Button className="rounded-xl"><Download />Unduh Laporan</Button>
+          <Button variant="outline" className="rounded-xl" onClick={onDataSourcesClick}><Globe />Sumber Data</Button>
+          <Button className="rounded-xl" disabled><Download />Unduh Laporan</Button>
         </div>
       </div>
     </header>

@@ -1,8 +1,10 @@
 'use client';
 
-import React, { useMemo, useState } from "react";
+import React from "react";
+import { useMemo, useState, useRef } from "react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Separator } from "@/components/ui/separator";
+import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Link as LinkIcon } from "lucide-react";
 
 import { sampleMembers, parties, regions } from "@/lib/data";
@@ -15,6 +17,7 @@ import Filters from "@/components/dashboard/filters";
 import MemberList from "@/components/dashboard/member-list";
 import PartySummary from "@/components/dashboard/party-summary";
 import SourcesAndMethodology from "@/components/dashboard/sources-methodology";
+import { Button } from "@/components/ui/button";
 
 export default function DPRCorruptionDetector() {
   const [query, setQuery] = useState("");
@@ -36,7 +39,7 @@ export default function DPRCorruptionDetector() {
 
   return (
     <div className="min-h-screen bg-background">
-      <DashboardHeader />
+      <DashboardHeader onDataSourcesClick={() => setView('sumber')} />
 
       <main className="max-w-7xl mx-auto p-4 space-y-6">
         <Filters
@@ -83,10 +86,27 @@ export default function DPRCorruptionDetector() {
           <div>
             <p>⚠️ <b>Disclaimer:</b> Ini adalah prototipe untuk keperluan edukasi. Skor risiko <i>bukan</i> vonis hukum dan harus diverifikasi.</p>
           </div>
-          <div className="flex items-center gap-2">
-            <LinkIcon className="w-3.5 h-3.5"/>
-            <span>Kontak & Takedown Request</span>
-          </div>
+          <Dialog>
+              <DialogTrigger asChild>
+                <div className="flex items-center gap-2 cursor-pointer hover:text-primary">
+                    <LinkIcon className="w-3.5 h-3.5"/>
+                    <span>Kontak & Takedown Request</span>
+                </div>
+              </DialogTrigger>
+              <DialogContent className="sm:max-w-md">
+                <DialogHeader>
+                  <DialogTitle>Kontak & Permintaan Takedown</DialogTitle>
+                  <DialogDescription>
+                    Jika Anda menemukan informasi yang tidak akurat atau memiliki keberatan lain, silakan hubungi kami melalui email.
+                  </DialogDescription>
+                </DialogHeader>
+                <div className="py-4">
+                  <p className="text-sm">Untuk permintaan penghapusan data atau koreksi, silakan kirim email ke:</p>
+                  <a href="mailto:takedown@dprwatch.org" className="text-sm font-semibold text-primary hover:underline">takedown@dprwatch.org</a>
+                  <p className="text-xs text-muted-foreground mt-2">Mohon sertakan ID anggota, tautan ke data yang dipermasalahkan, dan bukti pendukung yang jelas untuk mempercepat proses.</p>
+                </div>
+              </DialogContent>
+            </Dialog>
         </div>
       </footer>
     </div>

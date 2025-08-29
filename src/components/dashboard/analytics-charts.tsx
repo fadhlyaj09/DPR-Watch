@@ -25,12 +25,13 @@ const partyRiskChartConfig = {
 } satisfies ChartConfig;
 
 export default function AnalyticsCharts() {
+  const currentYear = new Date().getFullYear();
   return (
     <section className="grid lg:grid-cols-3 gap-4">
       <Card className="rounded-2xl shadow-sm lg:col-span-2">
         <CardContent className="p-4">
           <div className="flex items-center justify-between mb-2">
-            <h3 className="font-semibold text-foreground">Tren Bulanan Kasus & Alert</h3>
+            <h3 className="font-semibold text-foreground">Tren Bulanan Kasus & Alert ({currentYear})</h3>
             <Info className="w-4 h-4 text-muted-foreground"/>
           </div>
           <ChartContainer config={timelineChartConfig} className="w-full h-[260px]">
