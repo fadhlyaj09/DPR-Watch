@@ -28,22 +28,35 @@ export const timeline: TimelineData[] = Array.from({ length: 12 }).map((_, i) =>
 
 export const partyRisk: PartyRiskData[] = parties.map(p => ({ party: p.name, skor: Math.round(40 + Math.random() * 40) }));
 
-export const sampleMembers: Member[] = Array.from({ length: 14 }).map((_, i) => ({
-  id: i + 1,
-  name: `Anggota ${i + 1}`,
-  party: parties[i % parties.length].name,
-  region: regions[i % regions.length],
-  lastUpdate: `${Math.round(1 + Math.random() * 6)} hari lalu`,
-  risk: Math.round(30 + Math.random() * 65),
-  factors: {
-    asetTakWajar: Math.round(Math.random() * 100),
-    relasiKontraktor: Math.round(Math.random() * 100),
-    liputanNegatif: Math.round(Math.random() * 100),
-    kepatuhanLHKPN: Math.round(Math.random() * 100),
-  },
-  sources: [
-    { label: "KPK e-LHKPN", url: "#" },
-    { label: "Putusan MA", url: "#" },
-    { label: "Berita Kredibel", url: "#" },
-  ],
-}));
+export const sampleMembers: Member[] = Array.from({ length: 14 }).map((_, i) => {
+  const totalHarta = Math.round(5 + Math.random() * 95) * 1_000_000_000;
+  const hutang = Math.round(Math.random() * (totalHarta/10));
+  return {
+    id: i + 1,
+    name: `Anggota ${i + 1}`,
+    party: parties[i % parties.length].name,
+    region: regions[i % regions.length],
+    lastUpdate: `${Math.round(1 + Math.random() * 6)} hari lalu`,
+    risk: Math.round(30 + Math.random() * 65),
+    factors: {
+      asetTakWajar: Math.round(Math.random() * 100),
+      relasiKontraktor: Math.round(Math.random() * 100),
+      liputanNegatif: Math.round(Math.random() * 100),
+      kepatuhanLHKPN: Math.round(Math.random() * 100),
+    },
+    sources: [
+      { label: "KPK e-LHKPN", url: "#" },
+      { label: "Putusan MA", url: "#" },
+      { label: "Berita Kredibel", url: "#" },
+    ],
+    lhkpn: {
+      total: totalHarta,
+      tanahBangunan: totalHarta * 0.5,
+      kendaraan: totalHarta * 0.1,
+      saham: totalHarta * 0.15,
+      kas: totalHarta * 0.2,
+      lainnya: totalHarta * 0.05,
+      hutang: hutang,
+    }
+  };
+});

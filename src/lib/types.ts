@@ -43,4 +43,13 @@ export type Member = {
     kepatuhanLHKPN: number;
   };
   sources: MemberSource[];
+  lhkpn: {
+    total: number;
+    tanahBangunan: number;
+    kendaraan: number;
+    saham: number;
+    kas: number;
+    lainnya: number;
+    hutang: number;
+  };
 };

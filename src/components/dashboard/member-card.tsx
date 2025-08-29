@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Separator } from "@/components/ui/separator";
-import { AlertCircle, Info, Link as LinkIcon, Newspaper, User } from "lucide-react";
+import { AlertCircle, Info, Link as LinkIcon, Newspaper, User, Landmark, MinusCircle, PlusCircle, Car, Home, HandCoins, PiggyBank } from "lucide-react";
 import CorrectionForm from "./correction-form";
 import type { Member } from "@/lib/types";
 
@@ -36,8 +36,32 @@ function FactorBar({ label, value }: { label: string; value: number }) {
   );
 }
 
+function formatCurrency(value: number) {
+  if (Math.abs(value) >= 1e12) {
+    return `Rp ${(value / 1e12).toFixed(2)} T`;
+  }
+  if (Math.abs(value) >= 1e9) {
+    return `Rp ${(value / 1e9).toFixed(2)} M`;
+  }
+  if (Math.abs(value) >= 1e6) {
+    return `Rp ${(value / 1e6).toFixed(2)} jt`;
+  }
+  return `Rp ${value.toLocaleString("id-ID")}`;
+}
+
+const LhkpnItem = ({ icon: Icon, label, value }: { icon: React.ElementType, label: string, value: number }) => (
+  <div className="flex items-center justify-between py-2 border-b border-dashed">
+    <div className="flex items-center gap-3">
+      <Icon className="w-4 h-4 text-primary" />
+      <span className="text-sm text-muted-foreground">{label}</span>
+    </div>
+    <span className="text-sm font-medium text-foreground">{formatCurrency(value)}</span>
+  </div>
+);
+
 export default function MemberCard({ member }: { member: Member }) {
   const [open, setOpen] = useState(false);
+  const hartaBersih = member.lhkpn.total - member.lhkpn.hutang;
 
   return (
     <Card className="rounded-2xl hover:shadow-lg transition-shadow duration-300 flex flex-col">
@@ -63,43 +87,64 @@ export default function MemberCard({ member }: { member: Member }) {
             <DialogTrigger asChild>
               <Button size="sm" className="rounded-lg"><Info className="w-4 h-4 mr-2"/>Detail</Button>
             </DialogTrigger>
-            <DialogContent className="sm:max-w-3xl">
+            <DialogContent className="sm:max-w-4xl">
               <DialogHeader>
                 <DialogTitle className="flex items-center gap-2 text-xl"><User className="w-5 h-5 text-primary"/>{member.name}</DialogTitle>
                 <DialogDescription>{member.party} • {member.region}</DialogDescription>
               </DialogHeader>
-              <div className="grid md:grid-cols-5 gap-6 py-4">
-                <div className="md:col-span-3 space-y-4">
-                  <h4 className="font-semibold text-foreground">Rincian Skor Risiko</h4>
-                  <div className="grid grid-cols-2 gap-4">
-                    <FactorBar label="Aset tak wajar" value={member.factors.asetTakWajar} />
-                    <FactorBar label="Relasi kontraktor" value={member.factors.relasiKontraktor} />
-                    <FactorBar label="Liputan negatif" value={member.factors.liputanNegatif} />
-                    <FactorBar label="Kepatuhan LHKPN" value={member.factors.kepatuhanLHKPN} />
-                  </div>
-                  <div className="text-sm text-muted-foreground bg-secondary/50 p-3 rounded-lg">
-                    <p className="mb-2 font-medium text-foreground">Penjelasan singkat:</p>
-                    <ul className="list-disc pl-5 space-y-1">
-                      <li>Skor disusun dari jejak publik (LHKPN, berita, putusan, DCT/Portal DPR).</li>
-                      <li>Model mempertimbangkan konsistensi aset, jaringan relasi, dan pemberitaan.</li>
-                      <li>Skor tinggi menandakan <i>risiko</i>, bukan kepastian tindak pidana.</li>
-                    </ul>
-                  </div>
+              <div className="grid md:grid-cols-2 gap-8 py-4">
+                <div className="space-y-4">
+                    <h4 className="font-semibold text-foreground">Ringkasan LHKPN</h4>
+                    <Card className="bg-secondary/50">
+                        <CardContent className="p-4">
+                            <div className="flex justify-between items-center">
+                                <div className="text-sm text-muted-foreground">Harta Bersih</div>
+                                <div className="text-2xl font-bold text-primary">{formatCurrency(hartaBersih)}</div>
+                            </div>
+                            <Separator className="my-3"/>
+                            <div className="space-y-2 text-sm">
+                                <div className="flex justify-between"><span className="text-muted-foreground flex items-center gap-2"><PlusCircle className="w-4 h-4 text-green-500"/>Total Kekayaan</span> <span>{formatCurrency(member.lhkpn.total)}</span></div>
+                                <div className="flex justify-between"><span className="text-muted-foreground flex items-center gap-2"><MinusCircle className="w-4 h-4 text-red-500"/>Total Hutang</span> <span>{formatCurrency(member.lhkpn.hutang)}</span></div>
+                            </div>
+                        </CardContent>
+                    </Card>
+                    <div>
+                        <LhkpnItem icon={Home} label="Tanah & Bangunan" value={member.lhkpn.tanahBangunan}/>
+                        <LhkpnItem icon={Car} label="Alat Transportasi & Mesin" value={member.lhkpn.kendaraan}/>
+                        <LhkpnItem icon={Landmark} label="Surat Berharga (Saham)" value={member.lhkpn.saham}/>
+                        <LhkpnItem icon={PiggyBank} label="Kas & Setara Kas" value={member.lhkpn.kas}/>
+                        <LhkpnItem icon={HandCoins} label="Harta Lainnya" value={member.lhkpn.lainnya}/>
+                    </div>
                 </div>
-                <div className="md:col-span-2 space-y-4">
-                  <h4 className="font-semibold flex items-center gap-2 text-foreground"><Newspaper className="w-4 h-4 text-primary"/>Tautan Sumber</h4>
-                  <ul className="space-y-2 text-sm">
-                    {member.sources.map((s, idx) => (
-                      <li key={idx} className="flex items-center gap-2">
-                        <LinkIcon className="w-4 h-4 text-muted-foreground"/>
-                        <a href={s.url} onClick={(e)=>e.preventDefault()} className="underline decoration-dotted hover:text-primary">{s.label}</a>
-                      </li>
-                    ))}
-                  </ul>
+
+                <div className="space-y-4">
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-foreground">Rincian Skor Risiko</h4>
+                    <div className="grid grid-cols-2 gap-4">
+                      <FactorBar label="Aset tak wajar" value={member.factors.asetTakWajar} />
+                      <FactorBar label="Relasi kontraktor" value={member.factors.relasiKontraktor} />
+                      <FactorBar label="Liputan negatif" value={member.factors.liputanNegatif} />
+                      <FactorBar label="Kepatuhan LHKPN" value={member.factors.kepatuhanLHKPN} />
+                    </div>
+                  </div>
+                  <Separator/>
+                   <div className="space-y-4">
+                        <h4 className="font-semibold flex items-center gap-2 text-foreground"><Newspaper className="w-4 h-4 text-primary"/>Tautan Sumber</h4>
+                        <ul className="space-y-2 text-sm">
+                            {member.sources.map((s, idx) => (
+                            <li key={idx} className="flex items-center gap-2">
+                                <LinkIcon className="w-4 h-4 text-muted-foreground"/>
+                                <a href={s.url} onClick={(e)=>e.preventDefault()} className="underline decoration-dotted hover:text-primary">{s.label}</a>
+                            </li>
+                            ))}
+                        </ul>
+                    </div>
                   <Separator />
-                  <h4 className="font-semibold flex items-center gap-2 text-foreground"><AlertCircle className="w-4 h-4 text-primary"/>Laporkan Koreksi</h4>
-                  <p className="text-xs text-muted-foreground">Temukan kesalahan? Ajukan koreksi dengan bukti pendukung.</p>
-                  <CorrectionForm memberId={member.id.toString()} />
+                  <div>
+                    <h4 className="font-semibold flex items-center gap-2 text-foreground"><AlertCircle className="w-4 h-4 text-primary"/>Laporkan Koreksi</h4>
+                    <p className="text-xs text-muted-foreground mt-1">Temukan kesalahan? Ajukan koreksi dengan bukti pendukung.</p>
+                    <CorrectionForm memberId={member.id.toString()} />
+                  </div>
                 </div>
               </div>
             </DialogContent>
