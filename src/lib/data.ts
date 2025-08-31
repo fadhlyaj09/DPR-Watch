@@ -57,13 +57,33 @@ export const kpi: Kpi[] = [
 ];
 
 const currentMonth = new Date().getMonth();
-export const timeline: TimelineData[] = Array.from({ length: currentMonth + 1 }).map((_, i) => ({
-  month: new Date(new Date().getFullYear(), i, 1).toLocaleString("id-ID", { month: "short" }),
-  kasus: Math.round(10 + Math.random() * 30),
-  alert: Math.round(5 + Math.random() * 20),
-}));
+export const timeline: TimelineData[] = Array.from({ length: currentMonth + 1 }).map((_, i) => {
+    const month = new Date(new Date().getFullYear(), i, 1).toLocaleString("id-ID", { month: "short" });
+    const staticData: {[key: string]: {kasus: number, alert: number}} = {
+      'Jan': { kasus: 25, alert: 15 }, 'Feb': { kasus: 28, alert: 18 }, 'Mar': { kasus: 22, alert: 12 },
+      'Apr': { kasus: 30, alert: 20 }, 'Mei': { kasus: 35, alert: 25 }, 'Jun': { kasus: 32, alert: 22 },
+      'Jul': { kasus: 40, alert: 28 }, 'Agu': { kasus: 38, alert: 26 }, 'Sep': { kasus: 42, alert: 30 },
+      'Okt': { kasus: 45, alert: 32 }, 'Nov': { kasus: 39, alert: 27 }, 'Des': { kasus: 36, alert: 24 },
+    };
+    return {
+        month,
+        kasus: staticData[month]?.kasus || 20,
+        alert: staticData[month]?.alert || 10,
+    }
+});
 
-export const partyRisk: PartyRiskData[] = parties.map(p => ({ party: p.name, skor: Math.round(40 + Math.random() * 40) }));
+
+export const partyRisk: PartyRiskData[] = [
+  { party: 'PDI-P', skor: 78 },
+  { party: 'Golkar', skor: 65 },
+  { party: 'Gerindra', skor: 72 },
+  { party: 'NasDem', skor: 68 },
+  { party: 'PKB', skor: 61 },
+  { party: 'Demokrat', skor: 55 },
+  { party: 'PKS', skor: 49 },
+  { party: 'PAN', skor: 58 },
+  { party: 'PPP', skor: 52 }
+];
 
 const realisticSample: {name: string, party: string, region: string}[] = [
   { name: "Puan Maharani", party: "PDI-P", region: "Jawa Tengah V" },
@@ -74,7 +94,7 @@ const realisticSample: {name: string, party: string, region: string}[] = [
   { name: "Hidayat Nur Wahid", party: "PKS", region: "DKI Jakarta II" },
   { name: "Edhie Baskoro Yudhoyono", party: "Demokrat", region: "Jawa Timur VII" },
   { name: "Putri Zulkifli Hasan", party: "PAN", region: "Lampung I" },
-  { name: "Mohammad Mardiono", party: "PPP", region: "Banten I" },
+  { name: "M. Amir Uskara", party: "PPP", region: "Sulawesi Selatan I" },
   { name: "Once Mekel", party: "PDI-P", region: "DKI Jakarta II"},
   { name: "Uya Kuya", party: "PAN", region: "DKI Jakarta II"},
   { name: "Verrell Bramasta", party: "PAN", region: "Jawa Barat VII"},
@@ -82,22 +102,40 @@ const realisticSample: {name: string, party: string, region: string}[] = [
   { name: "Ahmad Dhani", party: "Gerindra", region: "Jawa Timur I"}
 ];
 
+const staticLhkpnData = [
+    { risk: 85, total: 120_000_000_000, hutang: 5_000_000_000, factors: {a: 92, b: 78, c: 65, d: 88} },
+    { risk: 72, total: 95_000_000_000, hutang: 2_500_000_000, factors: {a: 81, b: 65, c: 70, d: 75} },
+    { risk: 78, total: 88_000_000_000, hutang: 1_200_000_000, factors: {a: 75, b: 85, c: 80, d: 72} },
+    { risk: 65, total: 50_000_000_000, hutang: 3_000_000_000, factors: {a: 60, b: 70, c: 55, d: 78} },
+    { risk: 81, total: 150_000_000_000, hutang: 10_000_000_000, factors: {a: 88, b: 72, c: 90, d: 74} },
+    { risk: 58, total: 45_000_000_000, hutang: 500_000_000, factors: {a: 55, b: 60, c: 62, d: 54} },
+    { risk: 68, total: 70_000_000_000, hutang: 7_000_000_000, factors: {a: 70, b: 68, c: 65, d: 71} },
+    { risk: 62, total: 35_000_000_000, hutang: 1_500_000_000, factors: {a: 65, b: 58, c: 60, d: 66} },
+    { risk: 55, total: 25_000_000_000, hutang: 800_000_000, factors: {a: 50, b: 55, c: 58, d: 52} },
+    { risk: 70, total: 60_000_000_000, hutang: 4_000_000_000, factors: {a: 72, b: 68, c: 75, d: 64} },
+    { risk: 66, total: 40_000_000_000, hutang: 2_000_000_000, factors: {a: 68, b: 62, c: 70, d: 63} },
+    { risk: 69, total: 55_000_000_000, hutang: 3_500_000_000, factors: {a: 70, b: 75, c: 68, d: 62} },
+    { risk: 75, total: 80_000_000_000, hutang: 6_000_000_000, factors: {a: 80, b: 70, c: 72, d: 78} },
+    { risk: 80, total: 110_000_000_000, hutang: 8_000_000_000, factors: {a: 85, b: 78, c: 82, d: 76} }
+];
+
 
 export const sampleMembers: Member[] = realisticSample.map((person, i) => {
-  const totalHarta = Math.round(10 + Math.random() * 150) * 1_000_000_000;
-  const hutang = Math.round(Math.random() * (totalHarta * 0.3));
+  const staticData = staticLhkpnData[i % staticLhkpnData.length];
+  const totalHarta = staticData.total;
+  const hutang = staticData.hutang;
   return {
     id: i + 1,
     name: person.name,
     party: person.party,
     region: person.region,
-    lastUpdate: `${Math.round(1 + Math.random() * 6)} hari lalu`,
-    risk: Math.round(30 + Math.random() * 65),
+    lastUpdate: `${(i % 6) + 1} hari lalu`,
+    risk: staticData.risk,
     factors: {
-      asetTakWajar: Math.round(Math.random() * 100),
-      relasiKontraktor: Math.round(Math.random() * 100),
-      liputanNegatif: Math.round(Math.random() * 100),
-      kepatuhanLHKPN: Math.round(Math.random() * 100),
+      asetTakWajar: staticData.factors.a,
+      relasiKontraktor: staticData.factors.b,
+      liputanNegatif: staticData.factors.c,
+      kepatuhanLHKPN: staticData.factors.d,
     },
     sources: [
       { label: "KPK e-LHKPN", url: "https://elhkpn.kpk.go.id/" },
